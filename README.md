@@ -21,56 +21,14 @@ Final capstone project of the **Workintech Data Scientist & AI Program**, develo
 
 This was a **4-person team project**. I personally led two of the analytical tracks:
 
-| Track | Lead | Notebook | Dashboard |
-|-------|------|----------|-----------|
-| 💰 **Squad Value vs. Team Success** | **Uğur Batuhan Tuna** *(me)* | `01_eda_squad_value/KadroDegeri_vs_Basari.ipynb` | 9.3 / 10 |
-| ⚽ **Match Result Prediction** | **Uğur Batuhan Tuna** *(me)* | `02_eda_match_prediction/` + `03_ml_match_predictor/` | 10 / 10 |
+| Track | Lead | Notebook | Dashboard Score |
+|-------|------|----------|-----------------|
+| 💰 **Squad Value vs. Team Success** | **Uğur Batuhan Tuna** *(me)* | `01_eda_squad_value/KadroDegeri_vs_Basari.ipynb` | **9.3 / 10** |
+| ⚽ **Match Result Prediction** | **Uğur Batuhan Tuna** *(me)* | `02_eda_match_prediction/` + `03_ml_match_predictor/` | **10 / 10** |
 | 📊 *[Track 3 name]* | *[Teammate name / @github]* | — | — |
 | 🎯 *[Track 4 name]* | *[Teammate name / @github]* | — | — |
 
-> This repository contains the tracks I led. For the full team project context, the other two tracks are briefly referenced but not included here.
-
----
-
-## 🏗️ How the Pipeline Fits Together
-
-```
-           ┌─────────────────────────────┐
-           │  Raw Transfermarkt Data     │
-           │  (data/raw/)                │
-           └──────────┬──────────────────┘
-                      │
-        ┌─────────────┴──────────────┐
-        │                            │
-        ▼                            ▼
-┌───────────────────┐       ┌────────────────────┐
-│ 01 EDA            │       │ 02 EDA             │
-│ Squad Value vs    │       │ Match Prediction   │
-│ Success           │       │ (data prep)        │
-└─────────┬─────────┘       └──────────┬─────────┘
-          │                            │
-          ▼                            ▼
-┌───────────────────┐       ┌────────────────────┐
-│ Power BI          │       │ Processed dataset  │
-│ Kadro Değeri      │       │ (data/processed/)  │
-│ Dashboard         │       └──────────┬─────────┘
-└───────────────────┘                  │
-                                       ▼
-                             ┌────────────────────┐
-                             │ 03 ML Model        │
-                             │ MacTahmini with    │
-                             │ Predictor          │
-                             └──────────┬─────────┘
-                                        │
-                                        ▼
-                             ┌────────────────────┐
-                             │ Power BI           │
-                             │ Match Prediction   │
-                             │ Dashboard          │
-                             └────────────────────┘
-```
-
-Two EDA notebooks do the heavy lifting (cleaning, feature engineering, exploratory analysis). The match-prediction ML model is then trained on the cleaned dataset produced by notebook 02.
+> This repository contains the tracks I led. The data was sourced from [Transfermarkt](https://www.transfermarkt.com/).
 
 ---
 
@@ -88,14 +46,14 @@ transfermarkt-analytics/
 │       └── MacTahminiwithPredictor_Model.ipynb  # ML training + predict_match() demo
 │
 ├── 📁 data/
-│   ├── raw/                                      # Raw Transfermarkt data (see data/README.md)
-│   ├── processed/                                # Output of notebook 02, input to notebook 03
+│   ├── raw/                                      # Raw Transfermarkt data
+│   ├── processed/                                # Cleaned dataset for the ML model
 │   └── README.md
 │
 ├── 📁 dashboards/
 │   ├── KadroDegeriVsBasariFinalVersionDone.pbix
 │   ├── Match_Prediction.pbix
-│   └── README.md
+│   └── *.png                                     # Dashboard screenshots
 │
 ├── 📁 docs/
 │   ├── sunum_rehberi.md                          # Presentation guide
@@ -112,8 +70,7 @@ transfermarkt-analytics/
 ## 🛠️ Tech Stack
 
 **Data & Cloud**
-- Google BigQuery — backup of the raw Transfermarkt dataset: `ace-ripsaw-484811-q9.Football_TransferMarket`
-- Local CSV/Parquet — primary working format for analysis and modeling
+- Google BigQuery — backup of the raw Transfermarkt dataset
 - Google Colab — notebook environment
 
 **Python**
@@ -129,25 +86,72 @@ transfermarkt-analytics/
 
 ---
 
-## 📊 Track 1 — Squad Value vs. Team Success
+## 🏗️ Pipeline
+
+```
+           ┌─────────────────────────────┐
+           │  Raw Transfermarkt Data     │
+           └──────────┬──────────────────┘
+                      │
+        ┌─────────────┴──────────────┐
+        │                            │
+        ▼                            ▼
+┌───────────────────┐       ┌────────────────────┐
+│ 01 EDA            │       │ 02 EDA             │
+│ Squad Value vs    │       │ Match Prediction   │
+│ Success           │       │ (data prep)        │
+└─────────┬─────────┘       └──────────┬─────────┘
+          │                            │
+          ▼                            ▼
+┌───────────────────┐       ┌────────────────────┐
+│ Power BI          │       │ Processed dataset  │
+│ Kadro Değeri      │       └──────────┬─────────┘
+│ Dashboard         │                  │
+└───────────────────┘                  ▼
+                             ┌────────────────────┐
+                             │ 03 ML Model        │
+                             │ MacTahmini with    │
+                             │ Predictor          │
+                             └──────────┬─────────┘
+                                        │
+                                        ▼
+                             ┌────────────────────┐
+                             │ Power BI           │
+                             │ Match Prediction   │
+                             │ Dashboard          │
+                             └────────────────────┘
+```
+
+---
+
+## 💰 Track 1 — Squad Value vs. Team Success
 
 **Question:** *Do teams with higher squad market values actually win more? Who punches above their weight?*
 
 **Notebook:** [`notebooks/01_eda_squad_value/KadroDegeri_vs_Basari.ipynb`](notebooks/01_eda_squad_value/)
 
 ### Approach
-- Clean and join Transfermarkt squad-value data with league standings across 14 leagues.
-- Compute correlation between total squad value and sporting outcomes (points, wins, goal difference).
-- Identify outlier clubs — over-performers and under-performers relative to their market value.
-- Export aggregated metrics for the Power BI dashboard.
+- Cleaned and joined Transfermarkt squad-value data with league standings across 14 leagues.
+- Computed correlation between total squad value and sporting outcomes (points, wins, goal difference).
+- Identified outlier clubs — over-performers and under-performers relative to their market value.
+- Exported aggregated metrics for the Power BI dashboard.
 
-### Dashboard
+### 📊 Dashboard
 
-**File:** `dashboards/KadroDegeriVsBasariFinalVersionDone.pbix`
+#### Overview — Squad Value vs. Points Correlation
+Overall correlation across 1,353 club-seasons: **r = 0.56**. Money buys a baseline, but not a ceiling.
 
-![Kadro Değeri Dashboard](dashboards/kadro_degeri_dashboard.png)
+![Squad Value Overview](dashboards/kadro_degeri_01_overview.png)
 
-> *Screenshot will appear here once added.*
+#### League Comparison — Cost per Point
+How much do teams pay (in €M squad value) for each league point? Premier League is the most expensive at €6.8M/point, Süper Lig the cheapest at €1.4M.
+
+![League Comparison](dashboards/kadro_degeri_02_league_comparison.png)
+
+#### Efficiency Analysis — Over- and Under-Performers (2025)
+Who delivers value for money, and who spends big for little return?
+
+![Efficiency 2025](dashboards/kadro_degeri_03_efficiency_2025.png)
 
 **Project Review Score: 9.3 / 10**
 
@@ -163,36 +167,40 @@ This track is split across **two notebooks**: one for data preparation, one for 
 
 **Notebook:** [`notebooks/02_eda_match_prediction/eda_match_prediction.ipynb`](notebooks/02_eda_match_prediction/)
 
-- Load raw match and club data from `data/raw/`.
-- Clean, join, and engineer features:
+- Loaded raw match and club data.
+- Cleaned, joined, and engineered features:
   - Squad market value differential (home vs. away)
-  - Recent form (points in last N matches)
+  - Recent form (rolling points over the last N matches)
   - Head-to-head historical record
   - Home advantage indicator
   - League-level context features
-- Export the processed dataset to `data/processed/` for use by the ML notebook.
+- Wrote the processed dataset to `data/processed/` for the ML notebook.
 
 ### 🤖 Step 2 — ML Model & Live Predictor
 
 **Notebook:** [`notebooks/03_ml_match_predictor/MacTahminiwithPredictor_Model.ipynb`](notebooks/03_ml_match_predictor/)
 
-- Load the processed dataset from `data/processed/`.
-- Train and compare Logistic Regression and Random Forest.
-- Evaluate with accuracy, precision/recall, and confusion matrices.
-- Expose a `predict_match(home_team, away_team)` function returning probabilities for each outcome.
+- Loaded the processed dataset.
+- Trained and compared **Logistic Regression** and **Random Forest** classifiers.
+- Evaluated with accuracy, precision/recall, and confusion matrices.
+- Exposed a `predict_match(home_team, away_team)` function returning probabilities for each outcome.
 
-### Dashboard
+### 📊 Dashboard
 
-**File:** `dashboards/Match_Prediction.pbix`
+#### Overview — Match Outcome Distribution
+Across 54,890 matches: **44.4% home wins, 30.5% away wins, 25.1% draws.** Home advantage is real and remarkably consistent across seasons.
 
-![Match Prediction Dashboard](dashboards/match_prediction_dashboard.png)
+![Match Prediction Overview](dashboards/match_prediction_01_overview.png)
 
-> *Screenshot will appear here once added.*
+#### Home Advantage & League Comparison
+Which leagues show the strongest home advantage? Süper Lig and La Liga top the list, while Eredivisie sees more away wins than most.
 
-**Dashboard highlights**
-- Dark-themed UX for readability
-- Consistent color coding: 🟢 Home / 🟠 Draw / 🔴 Away
-- Interactive match selector backed by the ML model
+![Home Advantage](dashboards/match_prediction_02_home_advantage.png)
+
+#### Squad Value Impact on Match Outcome
+When one team's squad value dominates the other's, the goal difference distribution shifts sharply. A "crushing advantage" (Ezici Üstünlük) predicts a home win **66%** of the time.
+
+![Value Impact](dashboards/match_prediction_03_value_impact.png)
 
 **Project Review Score: 10 / 10**
 
@@ -229,10 +237,6 @@ The notebooks are designed to run in **order**:
 2. **Track 2 (two-step):**
    - First run `notebooks/02_eda_match_prediction/eda_match_prediction.ipynb` → produces a cleaned dataset in `data/processed/`
    - Then run `notebooks/03_ml_match_predictor/MacTahminiwithPredictor_Model.ipynb` → trains the model and exposes `predict_match()`
-
-### Using Google Colab
-
-All three notebooks also run on Colab. Just upload the raw data files to your Colab session (or mount Google Drive) and point the data paths accordingly.
 
 ---
 
