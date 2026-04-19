@@ -1,0 +1,123 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==============================
+# Virtual Environments
+# ==============================
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# ==============================
+# Environment & secrets
+# ==============================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+service-account*.json
+.google_credentials*
+
+# ==============================
+# Jupyter / Colab
+# ==============================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+*.nbconvert.ipynb
+
+# ==============================
+# Data files (DO NOT commit raw or processed data)
+# ==============================
+# Ignore all data files, but keep README.md and folder structure
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/README.md
+
+# Also ignore data files anywhere else in the repo
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.json
+# ... except the ones that belong to code/tooling
+!requirements*.txt
+
+# ==============================
+# Power BI temp / lock files
+# ==============================
+*.pbix.lock
+~$*
+*.tmp
+
+# ==============================
+# Models (large binaries)
+# ==============================
+models/
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.pt
+*.pth
+
+# ==============================
+# Logs & caches
+# ==============================
+*.log
+logs/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
